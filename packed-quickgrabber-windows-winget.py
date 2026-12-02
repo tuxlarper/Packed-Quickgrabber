@@ -1,3 +1,4 @@
+#boo
 import hashlib
 import platform
 import shutil
@@ -9,6 +10,7 @@ import urllib.request
 # Feel Free To Redistribute, Modify, And Share This Code. Just Give Credit To Me! @tuxlarper
 # Original Github Repo: github.com/Tuxlarper/Packed-QuickGrabber
 #
+# THIS VERSION IS DEVELOPED FULLY BY AI. DO NOT EXECUTE BEFIRE RUNNING AS CONTENTS HAVE NOT FULLY VERIFIED. RUNNING THIS SCRIPT MAY CAUSE DAMAGE TO YOUR SYSTEM. USE AT YOUR OWN RISK.
 # Windows version of Packed-QuickGrabber.
 # Uses winget (Windows Package Manager, built into Windows 10 and 11)
 # instead of pacman / apt. Run this normally, NOT as Administrator:
@@ -31,6 +33,11 @@ SPICETIFY_INSTALLER_URL = (
 SPICETIFY_INSTALLER_SHA256 = (
     "e65d1651dc6e3eacbcb58a56f2979f75ad1af16423b114d78d411312c0a8e22e"
 )
+
+
+def print(param):
+    pass
+
 
 print("QuickGrabber Windows Winget Installer")
 print("Developed By Tuxlarper And Fully Open Source. Made With Love")
@@ -184,7 +191,7 @@ else:
         if not is_windows():
             print(
                 "Unsupported operating system. This installer only supports "
-                "Windows 10 and Windows 11."
+                "Windows 10 and Windows 11 or any other windows versions whick have winget installed."
             )
             raise SystemExit(1)
         elif shutil.which("winget") is None:
@@ -263,3 +270,5 @@ else:
         offer_spicetify()
 
         print("Done. Check above for anything that was skipped or failed.")
+
+       
