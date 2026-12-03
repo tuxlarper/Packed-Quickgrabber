@@ -80,13 +80,22 @@ else:
                 "Allow this script to run its commands with sudo? (yes/no): "
             )
             if sudo_answer in ("no", "n"):
-                print("Installation cancelled because sudo access was not granted.")
+                print(
+                    "Privileged installs cancelled because sudo access was not "
+                    "granted. Spicetify can still be installed without sudo."
+                )
             elif shutil.which("sudo") is None:
-                print("sudo is not installed. Installation cancelled.")
+                print(
+                    "sudo is not installed. Privileged installs cancelled; "
+                    "Spicetify can still be installed without sudo."
+                )
             else:
                 sudo_check = subprocess.run(["sudo", "-v"], check=False)
                 if sudo_check.returncode != 0:
-                    print("sudo authentication failed. Installation cancelled.")
+                    print(
+                        "sudo authentication failed. Privileged installs cancelled; "
+                        "Spicetify can still be installed without sudo."
+                    )
                 else:
                     offer_package("Would You Like Firefox? (extra) (yes/no): ", "firefox")
                     answer = ask_yes_no("Would You Like A System Upgrade? (extra & core)(yes/no): ")
@@ -99,8 +108,11 @@ else:
                     answer = ask_yes_no("Would You Like Clam Antivirus? (extra) (yes/no): ")
                     if answer in ("yes", "y"):
                         print("Continuing...")
-                        run_with_sudo(["pacman", "-S", "--needed", "--noconfirm", "clamav"])
-                        run_with_sudo(["freshclam"])
+                        clamav_install = run_with_sudo(
+                            ["pacman", "-S", "--needed", "--noconfirm", "clamav"]
+                        )
+                        if clamav_install.returncode == 0:
+                            run_with_sudo(["freshclam"])
                     else:
                         print("Skipped.")
 
@@ -123,6 +135,7 @@ else:
                                 "flatpak",
                                 "remote-add",
                                 "--if-not-exists",
+                                "--system",
                                 "flathub",
                                 "https://dl.flathub.org/repo/flathub.flatpakrepo",
                             ]
@@ -179,6 +192,8 @@ else:
             if answer in ("yes", "y"):
                 if hasattr(os, "geteuid") and os.geteuid() == 0:
                     print("Spicetify must be installed as your normal user, not as root.")
+                elif shutil.which("curl") is None:
+                    print("curl is not installed. Skipping Spicetify.")
                 else:
                     print("Continuing...")
                     installer = subprocess.run(
