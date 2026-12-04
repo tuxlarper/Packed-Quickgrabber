@@ -1,6 +1,6 @@
 
 # Packed-QuickGrabber
-
+Pages Repo At https://github.com/tuxlarper/Pages
 A Python Script Tool To Download Your Favorite Apps In Minutes. no more repo hunting, no more fuss! Currently Supports Debian And Arch Based Distros. Made By @tuxlarper
 i also plan to make a script for Windows And More Linux Based Distros.
 
