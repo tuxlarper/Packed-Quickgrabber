@@ -1,11 +1,8 @@
 
 # Packed-QuickGrabber
 A Python Script Tool To Download Your Favorite Apps In Minutes. no more repo hunting, no more fuss! Currently Supports Debian And Arch Based Distros. Made By @tuxlarper
-i also plan to make a script for Windows And More Linux Based Distros.
-
-
+i also plan to make a script for Windows, Gentoo. And More Linux Based Distros (gentoo is currently in dev at https://github.com/tuxlarper/Packed-Quickgrabber/tree/development). 
 ## Installation
-
 You Can This Script By Simply Downloading The .py file for Your Distro Or Clone This Repo, simply cd into the repo folder or into where you saved the script and run it! (Any Python Version Is Required.)
 for example:
 
