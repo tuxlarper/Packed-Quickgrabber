@@ -168,9 +168,9 @@ def offer_flatpak(prompt, app_id):
         print("Skipped.")
 
 
-def is_debian_based():
+def get_os_release():
     try:
-        os_release = platform.freedesktop_os_release()
+        return platform.freedesktop_os_release()
     except AttributeError:
         try:
             os_release = {}
@@ -182,18 +182,53 @@ def is_debian_based():
                     try:
                         value = shlex.split(raw_value.strip())
                     except ValueError:
-                        return False
+                        return {}
                     if len(value) > 1:
-                        return False
+                        return {}
                     os_release[key] = value[0] if value else ""
         except OSError:
-            return False
+            return {}
     except OSError:
-        return False
+        return {}
+    return os_release
 
+
+def is_debian_based():
+    os_release = get_os_release()
     distro_id = os_release.get("ID", "").strip().lower()
     distro_like = os_release.get("ID_LIKE", "").lower().split()
     return distro_id in ("debian", "ubuntu") or "debian" in distro_like
+
+
+def is_ubuntu():
+    return get_os_release().get("ID", "").strip().lower() == "ubuntu"
+
+
+def enable_ubuntu_universe():
+    if not is_ubuntu():
+        return
+
+    if shutil.which("add-apt-repository") is None:
+        properties_install = run_with_sudo(
+            ["apt-get", "install", "-y", "software-properties-common"]
+        )
+        if properties_install.returncode != 0:
+            print(
+                "Could not install software-properties-common. "
+                "Ubuntu universe was not enabled."
+            )
+            return
+
+    repository = run_with_sudo(
+        ["add-apt-repository", "--yes", "--no-update", "universe"]
+    )
+    if repository.returncode != 0:
+        print("Could not enable the Ubuntu universe repository.")
+        return
+
+    update = run_with_sudo(["apt-get", "update"])
+    if update.returncode != 0:
+        print("Package list update failed after enabling Ubuntu universe.")
 
 
 can_continue = ask_yes_no("Do you know what this script will do? (yes/no): ")
@@ -240,6 +275,7 @@ else:
                     if update.returncode != 0:
                         print("Package list update failed. Installation cancelled.")
                     else:
+                        enable_ubuntu_universe()
                         offer_package(
                             "Would You Like Firefox ESR? (extra) (yes/no): ",
                             "firefox-esr",
