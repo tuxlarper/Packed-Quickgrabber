@@ -4,7 +4,7 @@ A Python Script Tool To Download Your Favorite Apps In Minutes. no more repo hun
 i also plan to make a script for Windows, Gentoo. And More Linux Based Distros (gentoo is currently in dev at https://github.com/tuxlarper/Packed-Quickgrabber/tree/development). 
 ## Installation
 You Can This Script By Simply Downloading The .py file for Your Distro Or Clone This Repo, simply cd into the repo folder or into where you saved the script and run it! (Any Python Version Is Required.)
-for example:
+for example on arch linux:
 
 ```bash
  git clone https://github.com/tuxlarper/Packed-Quickgrabber
@@ -18,7 +18,7 @@ for example:
 
 #### Has AI Been Used To Assist Development?
 
-Yes, And i Believe in responsible AI use, ai has only been used to debug and write code which has been checked. ai has been used to build some scripts fully to expand how many people can use this tool. i originally made it for use in Arch Linux Or arch linux like distros, but ai has been used to make scripts for others, and all scripts made by ai have been checked before commited.
+Yes And i Believe in responsible AI use, ai has only been used to debug and write code which has been checked. ai has been used to build some scripts fully to expand how many people can use this tool. i originally made it for use in Arch Linux Or arch linux like distros, but ai has been used to make scripts for others, and all scripts made by ai have been checked before commited.
 
 #### Whats The License?
 The Creative Commons ShareAlike 4.0 International License. Scroll Down To See More About That. And Dont Forget To Credit Me And Use The Same License If You Fork!
